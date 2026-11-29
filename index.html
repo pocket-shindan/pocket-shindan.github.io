@@ -155,7 +155,7 @@
     </div>
     <a class="followline" href="https://x.com/intent/follow?screen_name=pocket_shindan" target="_blank" rel="noopener" onclick="if (GA_ID) gtag('event', 'follow_click', { from: 'top' });">𝕏 新しい診断のお知らせは <b>@pocket_shindan</b> をフォロー</a>
     <div class="stats">
-      <span class="chip">🧪 公開中 6本</span>
+      <span class="chip">🧪 公開中 7本</span>
       <span class="chip">⏱ どれも約1分</span>
       <span class="chip">🆓 登録なし・無料</span>
     </div>
@@ -168,6 +168,15 @@
 
   <h2 class="section" id="list">✨ 診断いちらん</h2>
   <div class="grid">
+    <a class="card" href="./date/" style="--c:#e8507e">
+      <div class="thumb"><img src="./date/ogp.png" alt="理想のデートプラン診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="body">
+        <h3>理想のデートプラン診断</h3>
+        <p>12問・約1分。にぎやか？しずか？計画派？その場まかせ？あなたにぴったりのデートプランを8タイプで診断します。相性のいいタイプもわかる！</p>
+        <div class="meta"><span>12問</span><span>約1分</span><span>2026.11.30 公開</span></div>
+        <span class="go">診断する →</span>
+      </div>
+    </a>
     <a class="card" href="./oshi/" style="--c:#f2683c">
       <div class="thumb"><img src="./oshi/ogp.png" alt="推し活タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
@@ -232,7 +241,7 @@
 </div>
 
 <script>
-  const QUIZZES = ["./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
+  const QUIZZES = ["./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
   document.getElementById("random").onclick = () => {
     if (GA_ID) gtag("event", "random_click");
     location.href = QUIZZES[Math.floor(Math.random() * QUIZZES.length)];
