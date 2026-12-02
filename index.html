@@ -155,7 +155,7 @@
     </div>
     <a class="followline" href="https://x.com/intent/follow?screen_name=pocket_shindan" target="_blank" rel="noopener" onclick="if (GA_ID) gtag('event', 'follow_click', { from: 'top' });">𝕏 新しい診断のお知らせは <b>@pocket_shindan</b> をフォロー</a>
     <div class="stats">
-      <span class="chip">🧪 公開中 7本</span>
+      <span class="chip">🧪 公開中 8本</span>
       <span class="chip">⏱ どれも約1分</span>
       <span class="chip">🆓 登録なし・無料</span>
     </div>
@@ -168,6 +168,15 @@
 
   <h2 class="section" id="list">✨ 診断いちらん</h2>
   <div class="grid">
+    <a class="card" href="./friend/" style="--c:#2f9e6f">
+      <div class="thumb"><img src="./friend/ogp.png" alt="友だち付き合いタイプ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="body">
+        <h3>友だち付き合いタイプ診断</h3>
+        <p>12問・約1分。広く？深く？連絡はマメ？マイペース？あなたの友だちとの付き合い方を8タイプで診断します。相性のいいタイプもわかる！</p>
+        <div class="meta"><span>12問</span><span>約1分</span><span>2026.12.03 公開</span></div>
+        <span class="go">診断する →</span>
+      </div>
+    </a>
     <a class="card" href="./date/" style="--c:#e8507e">
       <div class="thumb"><img src="./date/ogp.png" alt="理想のデートプラン診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
@@ -205,7 +214,7 @@
       </div>
     </a>
     <a class="card" href="./mero/" style="--c:#c2408f">
-      <div class="thumb"><img src="./mero/ogp.png" alt="メロタイプ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="thumb"><img src="./mero/ogp.png" alt="メロタイプ診断" loading="lazy"></div>
       <div class="body">
         <h3>メロタイプ診断</h3>
         <p>12問・約1分。あなたが人を“メロらせる”ポイントを8タイプから診断します。相性のいいタイプもわかる！</p>
@@ -214,7 +223,7 @@
       </div>
     </a>
     <a class="card" href="./xmas/" style="--c:#d6334a">
-      <div class="thumb"><img src="./xmas/ogp.png" alt="クリスマスの過ごし方タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="thumb"><img src="./xmas/ogp.png" alt="クリスマスの過ごし方タイプ診断" loading="lazy"></div>
       <div class="body">
         <h3>クリスマスの過ごし方タイプ診断</h3>
         <p>12問・約1分。あなたのクリスマスの過ごし方タイプを8種類から診断します。相性のいいタイプもわかる！</p>
@@ -241,7 +250,7 @@
 </div>
 
 <script>
-  const QUIZZES = ["./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
+  const QUIZZES = ["./friend/","./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
   document.getElementById("random").onclick = () => {
     if (GA_ID) gtag("event", "random_click");
     location.href = QUIZZES[Math.floor(Math.random() * QUIZZES.length)];

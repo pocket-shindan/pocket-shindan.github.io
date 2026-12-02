@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>友だち付き合いタイプ診断｜12問であなたの友だちとの付き合い方がわかる</title>
+<meta name="description" content="12問・約1分。広く？深く？連絡はマメ？マイペース？あなたの友だちとの付き合い方を8タイプで診断します。相性のいいタイプもわかる！">
+<meta property="og:title" content="友だち付き合いタイプ診断｜12問であなたの友だちとの付き合い方がわかる">
+<meta property="og:description" content="12問・約1分。あなたの友だちとの付き合い方を8タイプから診断します。">
+<meta name="pocket:date" content="2026-12-03">
+<meta name="pocket:color" content="#2f9e6f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pocket-shindan.github.io/friend/">
+<link rel="canonical" href="https://pocket-shindan.github.io/friend/">
+<meta property="og:image" content="https://pocket-shindan.github.io/friend/ogp.png">
+<meta property="og:site_name" content="pocket-shindan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pocket-shindan.github.io/friend/ogp.png">
+<script>
+  // 手元の確認（localhost やファイル直開き）は計測しない。本番だけ計測する
+  const GA_ID = location.hostname.endsWith("github.io") ? "G-SWK4ZXGYWH" : "";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  function track(name, params) { if (GA_ID) gtag("event", name, Object.assign({ quiz: "friend" }, params || {})); }
+  if (GA_ID) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date()); gtag("config", GA_ID);
+  }
+</script>
+<style>
+  :root {
+    --bg1: #effaf4; --bg2: #fff6e6;
+    --card: #ffffff; --ink: #26382f; --sub: #6f8a7c;
+    --accent: #2f9e6f; --accent2: #63c99a; --green: #f2a33a; --line: #d3eede;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    display: flex; justify-content: center; padding: 24px 16px 48px;
+  }
+  .wrap { width: 100%; max-width: 480px; }
+  .card {
+    background: var(--card); border-radius: 24px; padding: 28px 22px;
+    box-shadow: 0 10px 30px rgba(47, 158, 111, .14);
+    border-top: 6px solid var(--green);
+  }
+  h1 { font-size: 24px; margin: 8px 0 6px; text-align: center; letter-spacing: .02em; }
+  .lead { text-align: center; color: var(--sub); margin: 0 0 22px; line-height: 1.7; }
+  .hero { font-size: 56px; text-align: center; margin-top: 4px; }
+  button {
+    font: inherit; cursor: pointer; border: none; width: 100%;
+    border-radius: 999px; padding: 15px 18px; font-weight: 700; font-size: 16px;
+    transition: transform .08s ease, box-shadow .15s ease, background .15s;
+  }
+  button:active { transform: scale(.98); }
+  .primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 16px rgba(47, 158, 111, .3); }
+  .ghost { background: transparent; color: var(--sub); font-weight: 500; margin-top: 10px; }
+  .progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+  .bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--green), #f7c97a); transition: width .25s ease; }
+  .count { font-size: 13px; color: var(--sub); text-align: right; margin-bottom: 18px; }
+  .q { font-size: 20px; font-weight: 700; line-height: 1.6; margin: 0 0 22px; min-height: 64px; }
+  .opt {
+    background: #fff; color: var(--ink); border: 2px solid var(--line); text-align: left;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; font-weight: 600;
+  }
+  .opt:hover { border-color: var(--accent2); background: #f4fcf8; }
+  .r-emoji { font-size: 72px; text-align: center; line-height: 1.1; }
+  .r-label { text-align: center; color: var(--sub); font-size: 14px; margin-top: 10px; }
+  .r-name { text-align: center; font-size: 28px; font-weight: 800; margin: 4px 0 4px; color: var(--accent); }
+  .r-catch { text-align: center; font-weight: 700; margin: 0 0 18px; }
+  .r-desc { line-height: 1.85; margin: 0 0 18px; }
+  .box { border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; line-height: 1.75; }
+  .box b { display: block; margin-bottom: 4px; }
+  .good { background: #e9f8f0; }
+  .care { background: #f6f3ef; }
+  .match { background: #fff3df; }
+  .share { background: #111; color: #fff; margin-top: 8px; }
+  .follow { display: block; text-align: center; margin-top: 10px; padding: 13px 18px; border-radius: 999px; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; text-decoration: none; }
+  .follow:hover { background: var(--line); }
+  .note { font-size: 12px; color: var(--sub); text-align: center; margin-top: 18px; line-height: 1.7; }
+  .hidden { display: none; }
+  .fade { animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="start" class="card fade">
+    <div class="hero">🫶</div>
+    <h1>友だち付き合いタイプ診断</h1>
+    <p class="lead">12問・約1分。<br>あなたの友だちとの<br>付き合い方を8タイプから診断します。<br>相性のいいタイプもわかるよ。</p>
+    <button class="primary" id="startBtn">診断をはじめる</button>
+    <p class="note">※エンタメ目的の診断です。ネットの友だちや職場・学校の仲間、思い浮かぶ人で答えてね。出かけるときは、無理のない範囲で、おうちの人にも伝えてね</p>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="count" id="count"></div>
+    <p class="q" id="question"></p>
+    <button class="opt" id="optA"></button>
+    <button class="opt" id="optB"></button>
+    <button class="ghost" id="backBtn">← ひとつ戻る</button>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="r-emoji" id="rEmoji"></div>
+    <div class="r-label">あなたの友だちタイプは…</div>
+    <div class="r-name" id="rName"></div>
+    <p class="r-catch" id="rCatch"></p>
+    <div id="pocket-follow-top"></div>
+    <p class="r-desc" id="rDesc"></p>
+    <div class="box good"><b>🫶 この付き合い方のいいところ</b><span id="rGood"></span></div>
+    <div class="box care"><b>⚠️ ちょっと意識してみたいこと</b><span id="rCare"></span></div>
+    <div class="box match"><b>🤝 相性◎のタイプ（ちがう部分を、おたがいに補い合う）</b><span id="rMatch"></span></div>
+    <div id="pocket-pair"></div>
+    <button class="primary share" id="shareBtn">𝕏 で結果をシェアする</button>
+    <div id="pocket-share"></div>
+    <a class="follow" id="followBtn" href="https://x.com/intent/follow?screen_name=pocket_shindan" target="_blank" rel="noopener">＋ フォローして新しい診断を受け取る</a>
+    <button class="ghost" id="retryBtn">もう一度診断する</button>
+    <div id="pocket-others"></div>
+    <p class="note">※エンタメ目的の診断です<br>※アクセス解析に Google アナリティクスを使用しています（個人を特定する情報は収集しません）</p>
+  </section>
+
+</div>
+
+<script>
+// 軸: A=ひろく(顔が広い) / C=ふかく(少人数), H=マメ(連絡・約束) / L=マイペース, S=いっしょに動く / F=話して分け合う
+const QUESTIONS = [
+  { q: "休みの日に会いたいのは？", a: ["何人かでわいわい集まる", "A"], b: ["気の合う1人とゆっくり", "C"] },
+  { q: "友だちからの連絡は？", a: ["できるだけ早く返す", "H"], b: ["気が向いたときにゆっくり返す", "L"] },
+  { q: "友だちと過ごして楽しいのは？", a: ["いっしょに遊んだり出かけたりする時間", "S"], b: ["おしゃべりして気持ちを分け合う時間", "F"] },
+  { q: "友だちの数は？", a: ["いろんなグループに知り合いがいる", "A"], b: ["少人数だけど長く続いている", "C"] },
+  { q: "会う約束は？", a: ["早めに日にちを決めておきたい", "H"], b: ["その日の気分で決めたい", "L"] },
+  { q: "久しぶりに友だちに会ったら？", a: ["どこかへ行ったり、何かしたりしたい", "S"], b: ["お茶をしながら近況を話したい", "F"] },
+  { q: "新しい友だちができるのは？", a: ["自分から声をかけたとき", "A"], b: ["いつもの仲間の紹介で自然と", "C"] },
+  { q: "友だちの誕生日は？", a: ["日付を覚えていて、お祝いする", "H"], b: ["思い出したときに、お祝いする", "L"] },
+  { q: "友だちとの思い出で多いのは？", a: ["いっしょにやったこと、行った場所", "S"], b: ["話した内容、聞いた話", "F"] },
+  { q: "集まりに行ったら？", a: ["はじめての人とも話してみる", "A"], b: ["知っている人のそばで過ごす", "C"] },
+  { q: "しばらく連絡していない友だちには？", a: ["こちらから近況を聞いてみる", "H"], b: ["気が向いたら連絡する", "L"] },
+  { q: "友だちとの時間をたとえるなら？", a: ["いっしょに進む小さな冒険", "S"], b: ["ゆったりしたおしゃべりの場", "F"] },
+];
+
+const TYPES = {
+  AHS: { emoji: "🚩", name: "幹事リーダー型", catch: "声をかけて、みんなを集める人",
+    desc: "「今度みんなで行こう」と、まず言い出すタイプ。予定を決めて連絡するのも得意で、にぎやかな集まりの真ん中にいます。",
+    good: "あなたの一声で集まりが生まれます。みんなが顔を合わせるきっかけをつくれる、頼りになる存在です。",
+    care: "全部をひとりで引き受けがち。たまには「だれか決めて」と、まかせてみるのもおすすめです。" },
+  AHF: { emoji: "🔗", name: "ご縁つなぎ型", catch: "人と人をつなぎ、話を聞く人",
+    desc: "いろんな人と知り合いで、「この人とあの人、合いそう」と引き合わせるのが好きなタイプ。みんなの話をじっくり聞きます。",
+    good: "聞き上手なので、相手が安心して話せます。あなたを通じて、新しい友だちができる人も多そうです。",
+    care: "聞き役に回りすぎて、自分の話をしそびれることも。自分の近況も、ひとこと話してみて。" },
+  ALS: { emoji: "🪁", name: "ふらっと合流型", catch: "誘われたら、ふらっと現れる人",
+    desc: "予定はゆるめで、気が向いたらふらっと参加するタイプ。どのグループにも顔を出せて、いっしょに遊べば場を明るくします。",
+    good: "気軽さが魅力です。いつ来ても歓迎される、風通しのいい存在になれます。",
+    care: "連絡が少なめで、さみしがる人もいるかも。「行けたら行く」のあとに、ひとことそえると安心されます。" },
+  ALF: { emoji: "💬", name: "おしゃべり広場型", catch: "どこでも話が広がっていく人",
+    desc: "だれとでも気軽におしゃべりして、話題が次々に広がるタイプ。約束は決めすぎず、会ったときの会話を楽しみます。",
+    good: "話しやすい雰囲気で、初対面でもすぐに打ち解けます。いっしょにいると、場がなごみます。",
+    care: "話が広がりすぎて、本題を忘れてしまうことも。大事な約束は、メモしておくと安心です。" },
+  CHS: { emoji: "🤝", name: "いつもの相棒型", catch: "少数の親友と、いつもいっしょに動く人",
+    desc: "気の合う友だちと、まめに連絡を取り合って出かけるタイプ。決まった相手とのいつものコースが、いちばん落ち着きます。",
+    good: "信頼関係が深まりやすく、言わなくても通じ合える場面が多そう。ここぞというときに頼られることも。",
+    care: "いつものメンバーだけだと、新しい発見が少なめかも。たまには新しい場所や人にも、ふれてみて。" },
+  CHF: { emoji: "📨", name: "まめ連絡型", catch: "ていねいに、気持ちを届ける人",
+    desc: "友だちの近況をよく覚えていて、こまめにメッセージを送るタイプ。少人数の友だちと、気持ちを分け合う時間を大切にします。",
+    good: "思いやりのある連絡で、相手は気にかけてもらえていると感じやすそう。長く続く友情につながります。",
+    care: "返信がないと気になりがち。相手のペースもあると思って、ゆったり待ってみましょう。" },
+  CLS: { emoji: "🚲", name: "ふらり冒険型", catch: "会えたときは、とことん遊ぶ人",
+    desc: "ふだんの連絡は少なめでも、会ったらいっしょに思いきり楽しむタイプ。少人数で、ふらっと出かけるのが好きです。",
+    good: "会うたびに新しい思い出が増えます。久しぶりでも、すぐに昔のノリに戻れる関係をつくれます。",
+    care: "連絡が間遠になって、疎遠に感じさせることも。ときどき写真を送るだけでも、つながりが続きます。" },
+  CLF: { emoji: "🏡", name: "縁側型", catch: "久しぶりでも、昨日の続きみたいな人",
+    desc: "連絡はマイペースでも、会えばゆったり話せるタイプ。少数の友だちと、のんびり長くつき合うのが好きです。",
+    good: "無理に合わせないので、相手も気がらくです。何年たっても変わらない居場所になれるかも。",
+    care: "伝えないと、気持ちが届かないこともあります。うれしかったことは、ことばにして伝えてみて。" },
+};
+
+// 相性◎: ひろく/ふかく と マメ/マイペース が逆、いっしょに動く/話して分け合う は同じ（幹事リーダー↔ふらり冒険、ご縁つなぎ↔縁側、ふらっと合流↔いつもの相棒、おしゃべり広場↔まめ連絡）
+function bestMatch(code) {
+  const flip = { A: "C", C: "A", H: "L", L: "H" };
+  return flip[code[0]] + flip[code[1]] + code[2];
+}
+
+const $ = (id) => document.getElementById(id);
+let idx = 0;
+let answers = [];
+
+function show(id) {
+  ["start", "quiz", "result"].forEach((s) => $(s).classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  $(id).classList.remove("fade"); void $(id).offsetWidth; $(id).classList.add("fade");
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[idx];
+  $("question").textContent = `Q${idx + 1}. ${item.q}`;
+  $("optA").textContent = item.a[0];
+  $("optB").textContent = item.b[0];
+  $("count").textContent = `${idx + 1} / ${QUESTIONS.length}`;
+  $("bar").style.width = `${(idx / QUESTIONS.length) * 100}%`;
+  $("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+}
+
+function answer(choice) {
+  answers[idx] = QUESTIONS[idx][choice][1];
+  idx++;
+  if (idx < QUESTIONS.length) renderQuestion();
+  else showResult(calcType());
+}
+
+function calcType() {
+  const score = {};
+  answers.forEach((k) => (score[k] = (score[k] || 0) + 1));
+  // 各軸4問。2対2の同点は「1問目の回答」を優先
+  const pick = (x, y) => {
+    const sx = score[x] || 0, sy = score[y] || 0;
+    if (sx !== sy) return sx > sy ? x : y;
+    return answers.find((k) => k === x || k === y);
+  };
+  return pick("A", "C") + pick("H", "L") + pick("S", "F");
+}
+
+function showResult(code) {
+  const t = TYPES[code];
+  const m = TYPES[bestMatch(code)];
+  $("rEmoji").textContent = t.emoji;
+  $("rName").textContent = t.name;
+  $("rCatch").textContent = t.catch;
+  $("rDesc").textContent = t.desc;
+  $("rGood").textContent = t.good;
+  $("rCare").textContent = t.care;
+  $("rMatch").textContent = `${m.emoji} ${m.name}（${m.catch}）`;
+  $("bar").style.width = "100%";
+  track("quiz_complete", { result_type: code, result_name: t.name });
+  // タイプ別ページ（r/<code>/）を共有すると、X にタイプ別の画像カードが出る
+  const base = location.href.split("#")[0].split("?")[0].replace(/index\.html$/, "").replace(/\/?$/, "/");
+  const url = base + "r/" + code.toLowerCase() + "/";
+  const text = `私の友だちタイプは「${t.emoji}${t.name}」でした！\n${t.catch}\n相性◎は${m.emoji}${m.name}\n\n#友だち付き合いタイプ診断\n`;
+  $("shareBtn").onclick = () => {
+    track("share_click", { result_type: code, method: "x" });
+    const shareUrl = "https://x.com/intent/post?text=" + encodeURIComponent(text) +
+      (url.startsWith("http") ? "&url=" + encodeURIComponent(url) : "") + "&via=pocket_shindan";
+    window.open(shareUrl, "_blank", "noopener");
+  };
+  // LINE・その他のアプリ・コピーのボタン（/share.js）
+  if (window.pocketShareSet) pocketShareSet({ text, url, code });
+  show("result");
+}
+
+$("startBtn").onclick = () => { track("quiz_start"); idx = 0; answers = []; renderQuestion(); show("quiz"); };
+$("optA").onclick = () => answer("a");
+$("optB").onclick = () => answer("b");
+$("backBtn").onclick = () => { if (idx > 0) { idx--; renderQuestion(); } };
+$("retryBtn").onclick = () => show("start");
+$("followBtn").onclick = () => track("follow_click", { position: "bottom" });
+</script>
+<script src="/share.js" defer></script>
+<script src="/others.js" defer></script>
+</body>
+</html>
