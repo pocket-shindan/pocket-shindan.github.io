@@ -155,7 +155,7 @@
     </div>
     <a class="followline" href="https://x.com/intent/follow?screen_name=pocket_shindan" target="_blank" rel="noopener" onclick="if (GA_ID) gtag('event', 'follow_click', { from: 'top' });">𝕏 新しい診断のお知らせは <b>@pocket_shindan</b> をフォロー</a>
     <div class="stats">
-      <span class="chip">🧪 公開中 9本</span>
+      <span class="chip">🧪 公開中 10本</span>
       <span class="chip">⏱ どれも約1分</span>
       <span class="chip">🆓 登録なし・無料</span>
     </div>
@@ -173,6 +173,15 @@
       <div class="body">
         <h3>年末の過ごし方タイプ診断</h3>
         <p>12問・約1分。にぎやか？しずか？予定はきっちり？のんびり？今年をふりかえる派？来年を先取りする派？あなたの年末の過ごし方を8タイプで診断します。相性のいいタイプもわかる！</p>
+        <div class="meta"><span>12問</span><span>約1分</span><span>2026.12.10 公開</span></div>
+        <span class="go">診断する →</span>
+      </div>
+    </a>
+    <a class="card" href="./holiday/" style="--c:#2f86c4">
+      <div class="thumb"><img src="./holiday/ogp.png" alt="休日の過ごし方タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="body">
+        <h3>休日の過ごし方タイプ診断</h3>
+        <p>12問・約1分。おでかけ派？おうち派？予定はきっちり？気まま？だれかと？ひとりで？あなたの休日の過ごし方を8タイプで診断します。相性のいいタイプもわかる！</p>
         <div class="meta"><span>12問</span><span>約1分</span><span>2026.12.10 公開</span></div>
         <span class="go">診断する →</span>
       </div>
@@ -259,7 +268,7 @@
 </div>
 
 <script>
-  const QUIZZES = ["./nenmatsu/","./friend/","./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
+  const QUIZZES = ["./nenmatsu/","./holiday/","./friend/","./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
   document.getElementById("random").onclick = () => {
     if (GA_ID) gtag("event", "random_click");
     location.href = QUIZZES[Math.floor(Math.random() * QUIZZES.length)];
