@@ -155,7 +155,7 @@
     </div>
     <a class="followline" href="https://x.com/intent/follow?screen_name=pocket_shindan" target="_blank" rel="noopener" onclick="if (GA_ID) gtag('event', 'follow_click', { from: 'top' });">𝕏 新しい診断のお知らせは <b>@pocket_shindan</b> をフォロー</a>
     <div class="stats">
-      <span class="chip">🧪 公開中 8本</span>
+      <span class="chip">🧪 公開中 9本</span>
       <span class="chip">⏱ どれも約1分</span>
       <span class="chip">🆓 登録なし・無料</span>
     </div>
@@ -168,6 +168,15 @@
 
   <h2 class="section" id="list">✨ 診断いちらん</h2>
   <div class="grid">
+    <a class="card" href="./nenmatsu/" style="--c:#c8463b">
+      <div class="thumb"><img src="./nenmatsu/ogp.png" alt="年末の過ごし方タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="body">
+        <h3>年末の過ごし方タイプ診断</h3>
+        <p>12問・約1分。にぎやか？しずか？予定はきっちり？のんびり？今年をふりかえる派？来年を先取りする派？あなたの年末の過ごし方を8タイプで診断します。相性のいいタイプもわかる！</p>
+        <div class="meta"><span>12問</span><span>約1分</span><span>2026.12.10 公開</span></div>
+        <span class="go">診断する →</span>
+      </div>
+    </a>
     <a class="card" href="./friend/" style="--c:#2f9e6f">
       <div class="thumb"><img src="./friend/ogp.png" alt="友だち付き合いタイプ診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
@@ -196,7 +205,7 @@
       </div>
     </a>
     <a class="card" href="./reply/" style="--c:#2f7de1">
-      <div class="thumb"><img src="./reply/ogp.png" alt="返信タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="thumb"><img src="./reply/ogp.png" alt="返信タイプ診断" loading="lazy"></div>
       <div class="body">
         <h3>返信タイプ診断</h3>
         <p>12問・約1分。メッセージアプリやDMの返信のクセから、あなたのタイプを8タイプで診断します。相性のいいタイプもわかる！</p>
@@ -205,7 +214,7 @@
       </div>
     </a>
     <a class="card" href="./numa/" style="--c:#1f8a70">
-      <div class="thumb"><img src="./numa/ogp.png" alt="恋愛の沼りやすさ診断" loading="lazy"><span class="badge">NEW</span></div>
+      <div class="thumb"><img src="./numa/ogp.png" alt="恋愛の沼りやすさ診断" loading="lazy"></div>
       <div class="body">
         <h3>恋愛の沼りやすさ診断</h3>
         <p>12問・約1分。恋にハマりやすいか、どうハマるかを8タイプから診断します。沼り度と相性のいいタイプもわかる！</p>
@@ -250,7 +259,7 @@
 </div>
 
 <script>
-  const QUIZZES = ["./friend/","./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
+  const QUIZZES = ["./nenmatsu/","./friend/","./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
   document.getElementById("random").onclick = () => {
     if (GA_ID) gtag("event", "random_click");
     location.href = QUIZZES[Math.floor(Math.random() * QUIZZES.length)];
