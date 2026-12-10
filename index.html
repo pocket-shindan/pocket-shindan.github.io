@@ -119,6 +119,17 @@
   }
   .soon b { font-size: 36px; }
 
+  /* 種類タブ（2026-12-11〜）。スマホではスクロールしても上に残る */
+  .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 16px; padding: 10px 16px;
+          background: rgba(255, 250, 252, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; border: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800; color: var(--sub);
+         background: #fff; border-radius: 999px; padding: 9px 16px; box-shadow: 0 3px 10px rgba(47, 36, 51, .07); }
+  .tab small { font-weight: 700; opacity: .7; margin-left: 4px; }
+  .tab.on { color: #fff; background: linear-gradient(90deg, var(--pink), var(--violet)); }
+  .card.hide, .soon.hide { display: none; }
+  .badge.hot { background: var(--pink); color: #fff; }
+
   footer { text-align: center; color: var(--sub); font-size: 13px; line-height: 1.9; margin-top: 48px; }
   footer a { color: var(--violet); font-weight: 700; text-decoration: none; }
 
@@ -128,6 +139,33 @@
     br.sp { display: inline; }
     h1 { font-size: 34px; }
     .floaties span { font-size: 24px; opacity: .35; }
+  }
+  /* スマホ：カードを横長の小さい形にして、1画面にたくさん並べる（2026-12-11〜） */
+  @media (max-width: 600px) {
+    /* 上の部分を短くして、一覧が早く見えるように */
+    header { padding: 12px 0 8px; }
+    h1 { font-size: 30px; margin: 14px 0 8px; }
+    .lead { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+    .actions { gap: 8px; flex-wrap: nowrap; }
+    .btn { font-size: 14px; padding: 12px 16px; }
+    .followline { font-size: 12px; margin-top: 12px; }
+    .stats { margin-top: 12px; gap: 6px; }
+    .chip { font-size: 12px; padding: 4px 10px; }
+    .labo { padding: 10px 12px; }
+    .labo img { width: 80px; }
+    h2.section { margin-top: 28px; }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .card { flex-direction: row; align-items: stretch; border-radius: 18px; }
+    .card:hover { transform: none; }
+    .thumb { flex: none; width: 42%; aspect-ratio: auto; min-height: 92px; }
+    .badge { top: 6px; left: 6px; font-size: 10px; padding: 3px 7px; }
+    .body { padding: 10px 12px; gap: 6px; justify-content: center; }
+    .body h3 { font-size: 15px; }
+    .body p, .go { display: none; }
+    .meta span { font-size: 11px; padding: 2px 8px; }
+    .meta span:last-child { display: none; }
+    .soon { min-height: 80px; flex-direction: row; border-radius: 18px; }
+    .soon b { font-size: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .floaties span { animation: none; }
@@ -167,8 +205,9 @@
   </a>
 
   <h2 class="section" id="list">✨ 診断いちらん</h2>
-  <div class="grid">
-    <a class="card" href="./nenmatsu/" style="--c:#c8463b">
+  <div class="tabs" id="tabs" role="tablist" aria-label="診断の種類"></div>
+  <div class="grid" id="grid">
+    <a class="card" href="./nenmatsu/" style="--c:#c8463b" data-cat="season life">
       <div class="thumb"><img src="./nenmatsu/ogp.png" alt="年末の過ごし方タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
         <h3>年末の過ごし方タイプ診断</h3>
@@ -177,7 +216,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./holiday/" style="--c:#2f86c4">
+    <a class="card" href="./holiday/" style="--c:#2f86c4" data-cat="life">
       <div class="thumb"><img src="./holiday/ogp.png" alt="休日の過ごし方タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
         <h3>休日の過ごし方タイプ診断</h3>
@@ -186,7 +225,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./friend/" style="--c:#2f9e6f">
+    <a class="card" href="./friend/" style="--c:#2f9e6f" data-cat="life">
       <div class="thumb"><img src="./friend/ogp.png" alt="友だち付き合いタイプ診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
         <h3>友だち付き合いタイプ診断</h3>
@@ -195,7 +234,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./date/" style="--c:#e8507e">
+    <a class="card" href="./date/" style="--c:#e8507e" data-cat="love">
       <div class="thumb"><img src="./date/ogp.png" alt="理想のデートプラン診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
         <h3>理想のデートプラン診断</h3>
@@ -204,7 +243,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./oshi/" style="--c:#f2683c">
+    <a class="card" href="./oshi/" style="--c:#f2683c" data-cat="life">
       <div class="thumb"><img src="./oshi/ogp.png" alt="推し活タイプ診断" loading="lazy"><span class="badge">NEW</span></div>
       <div class="body">
         <h3>推し活タイプ診断</h3>
@@ -213,7 +252,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./reply/" style="--c:#2f7de1">
+    <a class="card" href="./reply/" style="--c:#2f7de1" data-cat="life love" data-pop="5">
       <div class="thumb"><img src="./reply/ogp.png" alt="返信タイプ診断" loading="lazy"></div>
       <div class="body">
         <h3>返信タイプ診断</h3>
@@ -222,8 +261,8 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./numa/" style="--c:#1f8a70">
-      <div class="thumb"><img src="./numa/ogp.png" alt="恋愛の沼りやすさ診断" loading="lazy"></div>
+    <a class="card" href="./numa/" style="--c:#1f8a70" data-cat="love" data-pop="3">
+      <div class="thumb"><img src="./numa/ogp.png" alt="恋愛の沼りやすさ診断" loading="lazy"><span class="badge hot">人気</span></div>
       <div class="body">
         <h3>恋愛の沼りやすさ診断</h3>
         <p>12問・約1分。恋にハマりやすいか、どうハマるかを8タイプから診断します。沼り度と相性のいいタイプもわかる！</p>
@@ -231,8 +270,8 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./mero/" style="--c:#c2408f">
-      <div class="thumb"><img src="./mero/ogp.png" alt="メロタイプ診断" loading="lazy"></div>
+    <a class="card" href="./mero/" style="--c:#c2408f" data-cat="love" data-pop="1">
+      <div class="thumb"><img src="./mero/ogp.png" alt="メロタイプ診断" loading="lazy"><span class="badge hot">人気</span></div>
       <div class="body">
         <h3>メロタイプ診断</h3>
         <p>12問・約1分。あなたが人を“メロらせる”ポイントを8タイプから診断します。相性のいいタイプもわかる！</p>
@@ -240,7 +279,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./xmas/" style="--c:#d6334a">
+    <a class="card" href="./xmas/" style="--c:#d6334a" data-cat="season love" data-pop="4">
       <div class="thumb"><img src="./xmas/ogp.png" alt="クリスマスの過ごし方タイプ診断" loading="lazy"></div>
       <div class="body">
         <h3>クリスマスの過ごし方タイプ診断</h3>
@@ -249,8 +288,8 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <a class="card" href="./love/" style="--c:#ff5c8a">
-      <div class="thumb"><img src="./love/ogp.png" alt="恋愛タイプ診断" loading="lazy"></div>
+    <a class="card" href="./love/" style="--c:#ff5c8a" data-cat="love" data-pop="2">
+      <div class="thumb"><img src="./love/ogp.png" alt="恋愛タイプ診断" loading="lazy"><span class="badge hot">人気</span></div>
       <div class="body">
         <h3>恋愛タイプ診断</h3>
         <p>12問・約1分。あなたの恋愛タイプを8種類から診断します。相性のいいタイプもわかる！</p>
@@ -258,7 +297,7 @@
         <span class="go">診断する →</span>
       </div>
     </a>
-    <div class="soon"><b>🔮</b><div>次の診断を準備中…<br>お楽しみに！</div></div>
+    <div class="soon" id="soon"><b>🔮</b><div>次の診断を準備中…<br>お楽しみに！</div></div>
   </div>
 
   <footer>
@@ -268,6 +307,39 @@
 </div>
 
 <script>
+  // 種類タブ：カードの data-cat（build-top.ps1 が _サイトトップ/カテゴリ.json から入れる）で絞りこむ。「人気」は data-pop の順
+  const TABS = {"love":"💘 恋愛","life":"🌱 性格・くらし","season":"❄️ 季節"};
+  (function () {
+    const grid = document.getElementById("grid"), bar = document.getElementById("tabs"), soon = document.getElementById("soon");
+    const cards = [...grid.querySelectorAll(".card")];
+    const order = cards.slice();
+    const defs = [["all", "すべて", () => true], ["pop", "🔥 人気", (c) => c.dataset.pop]]
+      .concat(Object.keys(TABS).map((k) => [k, TABS[k], (c) => (c.dataset.cat || "").split(" ").includes(k)]));
+    function show(key) {
+      const d = defs.find((x) => x[0] === key) || defs[0];
+      const list = key === "pop" ? order.filter(d[2]).sort((a, b) => a.dataset.pop - b.dataset.pop) : order;
+      cards.forEach((c) => c.classList.add("hide"));
+      list.forEach((c) => { if (d[2](c)) { c.classList.remove("hide"); grid.insertBefore(c, soon); } });
+      soon.classList.toggle("hide", key !== "all");
+      bar.querySelectorAll(".tab").forEach((b) => { const on = b.dataset.k === d[0]; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    }
+    defs.forEach(([k, label, f]) => {
+      const n = cards.filter(f).length;
+      if (!n) return;
+      const b = document.createElement("button");
+      b.className = "tab"; b.dataset.k = k; b.setAttribute("role", "tab");
+      b.innerHTML = label + "<small>" + n + "</small>";
+      b.onclick = () => {
+        show(k);
+        if (GA_ID) gtag("event", "tab_click", { tab: k });
+        const y = bar.getBoundingClientRect().top + scrollY - 4;
+        if (scrollY > y) scrollTo({ top: y });
+      };
+      bar.appendChild(b);
+    });
+    show("all");
+  })();
+
   const QUIZZES = ["./nenmatsu/","./holiday/","./friend/","./date/","./oshi/","./reply/","./numa/","./mero/","./xmas/","./love/"];
   document.getElementById("random").onclick = () => {
     if (GA_ID) gtag("event", "random_click");
